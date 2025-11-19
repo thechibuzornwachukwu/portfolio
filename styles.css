@@ -34,7 +34,7 @@
     --shadow-gold: 0 4px 20px rgba(212, 165, 116, 0.2);
 
     /* Typography */
-    --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-primary: cg-regular, Arial, Helvetica, sans-serif;
 
     /* Transitions */
     --transition-fast: 200ms cubic-bezier(0.4, 0, 0.2, 1);
@@ -44,10 +44,10 @@
     /* Spacing */
     --spacing-xs: 0.5rem;
     --spacing-sm: 1rem;
-    --spacing-md: 2rem;
-    --spacing-lg: 5rem;
-    --spacing-xl: 8rem;
-    --spacing-2xl: 12rem;
+    --spacing-md: 2.5rem;
+    --spacing-lg: 6rem;
+    --spacing-xl: 10rem;
+    --spacing-2xl: 15rem;
 }
 
 /* ===================================
@@ -112,7 +112,7 @@ a:hover {
 
 section {
     padding: var(--spacing-xl) 0;
-    margin-bottom: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
 }
 
 /* ===================================
@@ -342,27 +342,22 @@ section {
     width: 400px;
     height: 400px;
     border-radius: 0.25rem;
-    background: linear-gradient(135deg, var(--bg-green) 0%, var(--bg-green-light) 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    overflow: hidden;
     box-shadow: var(--shadow-xl);
     position: relative;
-    overflow: hidden;
     transition: all var(--transition-slow);
-    filter: grayscale(30%);
 }
 
-.profile-image:hover {
-    filter: grayscale(0%);
-    transform: scale(1.02);
+.profile-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: all var(--transition-slow);
 }
 
-.profile-image svg {
-    width: 200px;
-    height: 200px;
-    stroke: var(--gold-primary);
-    opacity: 0.3;
+.profile-image:hover img {
+    transform: scale(1.05);
 }
 
 /* ===================================
