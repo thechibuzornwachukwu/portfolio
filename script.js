@@ -395,3 +395,76 @@ demoLinks.forEach(link => {
         }
     });
 });
+
+// ===================================
+// Testimonials Slider
+// ===================================
+let currentSlide = 0;
+const testimonialCards = document.querySelectorAll('.testimonial-card');
+const dots = document.querySelectorAll('.dot');
+const prevBtn = document.getElementById('testimonial-prev');
+const nextBtn = document.getElementById('testimonial-next');
+
+function showSlide(n) {
+    // Remove active class from all cards and dots
+    testimonialCards.forEach(card => card.classList.remove('active'));
+    dots.forEach(dot => dot.classList.remove('active'));
+
+    // Wrap around if needed
+    if (n >= testimonialCards.length) {
+        currentSlide = 0;
+    } else if (n < 0) {
+        currentSlide = testimonialCards.length - 1;
+    } else {
+        currentSlide = n;
+    }
+
+    // Add active class to current slide
+    testimonialCards[currentSlide].classList.add('active');
+    dots[currentSlide].classList.add('active');
+}
+
+function nextSlide() {
+    showSlide(currentSlide + 1);
+}
+
+function prevSlide() {
+    showSlide(currentSlide - 1);
+}
+
+// Event listeners for buttons
+if (prevBtn && nextBtn) {
+    prevBtn.addEventListener('click', prevSlide);
+    nextBtn.addEventListener('click', nextSlide);
+}
+
+// Event listeners for dots
+dots.forEach((dot, index) => {
+    dot.addEventListener('click', () => {
+        showSlide(index);
+    });
+});
+
+// Auto-advance slider every 5 seconds
+let autoSlide = setInterval(nextSlide, 5000);
+
+// Pause auto-slide on hover
+const sliderContainer = document.querySelector('.testimonials-slider-container');
+if (sliderContainer) {
+    sliderContainer.addEventListener('mouseenter', () => {
+        clearInterval(autoSlide);
+    });
+
+    sliderContainer.addEventListener('mouseleave', () => {
+        autoSlide = setInterval(nextSlide, 5000);
+    });
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') {
+        prevSlide();
+    } else if (e.key === 'ArrowRight') {
+        nextSlide();
+    }
+});
